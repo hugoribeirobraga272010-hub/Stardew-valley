@@ -28,7 +28,7 @@ const rooms = [
       ]),
       bundle("Conjunto de Coleta do Verão", 3, "30 Sementes de Verão", [
         item("Uva", "Coleta no verão.", ["summer"]),
-        item("Fruta de especiaria", "Encontre no chão durante o verão no ponto de coleta da Vila Pelicanos, Floresta Cinzaseiva ou região da Montanha.", ["summer"]),
+        item("Café de Jardim", "Encontre no chão durante o verão no ponto de coleta da Vila Pelicanos, Floresta Cinzaseiva ou região da Montanha.", ["summer"]),
         item("Ervilha-de-cheiro", "Coleta no chão durante o verão.", ["summer"])
       ]),
       bundle("Conjunto de Coleta do Outono", 4, "30 Sementes de Outono", [
@@ -55,9 +55,9 @@ const rooms = [
         item("Cenoura de caverna", "Encontre nas Minas.", S.all),
         item("Cogumelo vermelho", "Encontre nas Minas ou na Floresta Secreta no verão e outono.", ["summer", "fall"]),
         item("Cogumelo roxo", "Encontre nas Minas ou na caverna de cogumelos.", S.all),
-        item("Xarope de bordo", "Fabrique um Coletor (nível 3 de Coleta) e instale em um bordo. Aguarde cerca de 9 dias para coletar o xarope.", S.all),
+        item("Xarope de Ácer", "Fabrique um Coletor (nível 3 de Coleta) e instale em um Ácer. Aguarde cerca de 9 dias para coletar o xarope.", S.all),
         item("Resina de carvalho", "Fabrique um Coletor (nível 3 de Coleta) e instale em um carvalho. Aguarde cerca de 7–8 dias para coletar a resina.", S.all),
-        item("Piche de pinho", "Fabrique um Coletor (nível 3 de Coleta) e instale em um pinheiro. Aguarde cerca de 5 dias para coletar o piche.", S.all),
+        item("Alcatrão de pinheiro", "Fabrique um Coletor (nível 3 de Coleta) e instale em um pinheiro. Aguarde cerca de 5 dias para coletar o piche.", S.all),
         item("Morel", "Coleta na Floresta Secreta durante a primavera.", ["spring"])
       ])
     ]
@@ -129,7 +129,7 @@ const rooms = [
       bundle("Conjunto Peixes do Lago", 4, "Girador Decorado", [
         item("Achigã", "Lago da Montanha; 6h–19h; todas as estações.", S.all),
         item("Carpa", "Lago da Montanha; qualquer horário; primavera, verão e outono.", ["spring", "summer", "fall"]),
-        item("cabeça-de-gato", "Pesque no Lago da Montanha; qualquer horário; todas as estações e qualquer clima.", S.all),
+        item("Peixe-gato-cabeçudo", "Pesque no Lago da Montanha; qualquer horário; todas as estações e qualquer clima.", S.all),
         item("Esturjão", "Lago da Montanha; 6h–19h; verão e inverno.", ["summer", "winter"])
       ]),
       bundle("Conjunto Peixes do Oceano", 4, "5 Totens de Teletransporte: Praia", [
@@ -193,7 +193,7 @@ const rooms = [
     reward: "+2 corações de amizade com todos os aldeões não casáveis.",
     groups: [
       bundle("Conjunto do Chef", 6, "3 Bolos Rosas", [
-        item("Xarope de bordo", "Fabrique um Coletor (nível 3 de Coleta) e instale em um bordo. Aguarde cerca de 9 dias para coletar o xarope.", S.all),
+        item("Xarope de Ácer", "Fabrique um Coletor (nível 3 de Coleta) e instale em um bordo. Aguarde cerca de 9 dias para coletar o xarope.", S.all),
         item("Broto de Samambaia", "Coleta no Bosque Secreto durante o verão.", ["summer"]),
         item("Trufa", "Porcos encontram trufas ao ar livre; não no inverno.", ["spring", "summer", "fall"]),
         item("Papoula", "Sementes: compre no Armazém do Pierre ou na JojaMart. Plante no verão; cresce em 7 dias.", ["summer"]),

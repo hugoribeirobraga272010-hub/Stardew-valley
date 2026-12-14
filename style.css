@@ -57,6 +57,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   min-width: 320px;
   overflow-x: hidden;
@@ -80,6 +81,243 @@ input {
 
 .page-noise {
   display: none;
+}
+
+/* =========================================================
+   CAMADA DECORATIVA DE FUNDO (JUNIMOS + FRUTA ESTRELA)
+   ========================================================= */
+.bg-junimo-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.42;
+}
+
+html[data-theme="dark"] .bg-junimo-layer,
+body.dark-mode .bg-junimo-layer,
+body.dark-theme .bg-junimo-layer,
+body.tema-escuro .bg-junimo-layer,
+body[data-theme="dark"] .bg-junimo-layer {
+  opacity: 0.34;
+}
+
+.site-header,
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Atores que caminham pela tela */
+.pixel-actor {
+  position: absolute;
+  top: var(--top, 20%);
+  left: -70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+  animation: junimo-patrol var(--dur, 36s) linear var(--delay, 0s) infinite;
+}
+
+.pixel-actor.actor-reverse {
+  animation-name: junimo-patrol-reverse;
+}
+
+/* Fruta Estrela (Carambola) em Pixel Art CSS puro (15x14 grid em passos de 3px) */
+.px-starfruit {
+  position: relative;
+  display: block;
+  width: 45px;
+  height: 42px;
+  margin-bottom: 2px;
+  image-rendering: pixelated;
+}
+
+.px-starfruit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  box-shadow:
+    9px 0 #0b593c, 12px 0 #0b593c, 15px 0 #0b593c, 27px 0 #0b593c, 30px 0 #0b593c, 33px 0 #0b593c,
+    6px 3px #0b593c, 9px 3px #12b86a, 12px 3px #2be085, 15px 3px #12b86a, 18px 3px #0b593c,
+    24px 3px #0b593c, 27px 3px #12b86a, 30px 3px #2be085, 33px 3px #12b86a, 36px 3px #0b593c,
+    3px 6px #0b593c, 6px 6px #12b86a, 9px 6px #2be085, 12px 6px #12b86a, 15px 6px #0b593c, 18px 6px #4a1978, 21px 6px #4a1978, 24px 6px #4a1978,
+    27px 6px #0b593c, 30px 6px #12b86a, 33px 6px #2be085, 36px 6px #12b86a, 39px 6px #0b593c,
+    3px 9px #0b593c, 6px 9px #12b86a, 9px 9px #0b593c, 15px 9px #4a1978, 18px 9px #7b1fa2, 21px 9px #9c27b0, 24px 9px #4a1978,
+    33px 9px #0b593c, 36px 9px #12b86a, 39px 9px #0b593c,
+    3px 12px #0b593c, 6px 12px #0b593c, 15px 12px #4a1978, 18px 12px #7b1fa2, 21px 12px #d05ce3, 24px 12px #4a1978, 36px 12px #0b593c, 39px 12px #0b593c,
+    12px 15px #4a1978, 15px 15px #7b1fa2, 18px 15px #9c27b0, 21px 15px #ffc107, 24px 15px #7b1fa2, 27px 15px #4a1978,
+    3px 18px #4a1978, 6px 18px #4a1978, 9px 18px #4a1978, 12px 18px #7b1fa2, 15px 18px #9c27b0, 18px 18px #9c27b0, 21px 18px #9c27b0, 24px 18px #ffc107, 27px 18px #7b1fa2, 30px 18px #4a1978, 33px 18px #4a1978, 36px 18px #4a1978, 39px 18px #4a1978,
+    3px 21px #4a1978, 6px 21px #9c27b0, 9px 21px #d05ce3, 12px 21px #ffc107, 15px 21px #9c27b0, 18px 21px #4a1978, 21px 21px #4a1978, 24px 21px #4a1978, 27px 21px #ffc107, 30px 21px #9c27b0, 33px 21px #d05ce3, 36px 21px #7b1fa2, 39px 21px #4a1978,
+    6px 24px #4a1978, 9px 24px #7b1fa2, 12px 24px #9c27b0, 15px 24px #d05ce3, 18px 24px #4a1978, 24px 24px #4a1978, 27px 24px #9c27b0, 30px 24px #d05ce3, 33px 24px #7b1fa2, 36px 24px #4a1978,
+    9px 27px #4a1978, 12px 27px #7b1fa2, 15px 27px #9c27b0, 18px 27px #d05ce3, 21px 27px #d05ce3, 24px 27px #d05ce3, 27px 27px #9c27b0, 30px 27px #7b1fa2, 33px 27px #4a1978,
+    6px 30px #4a1978, 9px 30px #7b1fa2, 12px 30px #ffc107, 15px 30px #9c27b0, 18px 30px #7b1fa2, 21px 30px #4a1978, 24px 30px #7b1fa2, 27px 30px #ffc107, 30px 30px #9c27b0, 33px 30px #7b1fa2, 36px 30px #4a1978,
+    6px 33px #4a1978, 9px 33px #9c27b0, 12px 33px #ffc107, 15px 33px #7b1fa2, 18px 33px #4a1978, 24px 33px #4a1978, 27px 33px #7b1fa2, 30px 33px #ffc107, 33px 33px #d05ce3, 36px 33px #4a1978,
+    6px 36px #4a1978, 9px 36px #7b1fa2, 12px 36px #4a1978, 15px 36px #4a1978, 27px 36px #4a1978, 30px 36px #4a1978, 33px 36px #7b1fa2, 36px 36px #4a1978,
+    6px 39px #4a1978, 9px 39px #4a1978, 33px 39px #4a1978, 36px 39px #4a1978;
+}
+
+.px-carried {
+  transform: scale(0.86);
+  transform-origin: bottom center;
+  margin-bottom: -4px;
+  animation: carried-bob 0.56s steps(2, end) infinite;
+}
+
+.pixel-float {
+  position: absolute;
+  animation: starfruit-float 4.4s ease-in-out var(--f-delay, 0s) infinite;
+}
+
+/* Junimo em Pixel Art CSS puro (15x14 grid em passos de 3px) */
+.px-junimo {
+  position: relative;
+  display: block;
+  width: 45px;
+  height: 42px;
+  image-rendering: pixelated;
+  animation: junimo-step-hop 0.56s steps(2, end) infinite;
+}
+
+/* Corpo + folhinha no topo */
+.px-junimo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  box-shadow:
+    18px 0 var(--j-main), 21px 0 #161616,
+    21px 3px #161616,
+    15px 6px #161616, 18px 6px #161616, 21px 6px #161616, 24px 6px #161616, 27px 6px #161616,
+    12px 9px #161616, 15px 9px var(--j-light), 18px 9px var(--j-light), 21px 9px #161616, 24px 9px var(--j-light), 27px 9px var(--j-light), 30px 9px #161616,
+    9px 12px #161616, 12px 12px var(--j-light), 15px 12px var(--j-main), 18px 12px var(--j-main), 21px 12px var(--j-main), 24px 12px var(--j-main), 27px 12px var(--j-light), 30px 12px var(--j-light), 33px 12px #161616,
+    6px 15px #161616, 9px 15px var(--j-dark), 12px 15px var(--j-main), 15px 15px var(--j-light), 18px 15px var(--j-light), 21px 15px var(--j-light), 24px 15px var(--j-light), 27px 15px var(--j-main), 30px 15px var(--j-main), 33px 15px var(--j-dark), 36px 15px #161616,
+    6px 18px #161616, 9px 18px var(--j-dark), 12px 18px var(--j-main), 15px 18px var(--j-main), 18px 18px var(--j-main), 21px 18px var(--j-main), 24px 18px var(--j-main), 27px 18px var(--j-main), 30px 18px var(--j-main), 33px 18px var(--j-dark), 36px 18px #161616,
+    6px 21px #161616, 9px 21px var(--j-dark), 12px 21px var(--j-main), 15px 21px var(--j-main), 18px 21px var(--j-main), 21px 21px var(--j-main), 24px 21px var(--j-main), 27px 21px var(--j-main), 30px 21px var(--j-main), 33px 21px var(--j-dark), 36px 21px #161616,
+    6px 24px #161616, 9px 24px var(--j-dark), 12px 24px var(--j-main), 15px 24px var(--j-main), 18px 24px var(--j-main), 21px 24px var(--j-main), 24px 24px var(--j-main), 27px 24px var(--j-main), 30px 24px var(--j-main), 33px 24px var(--j-dark), 36px 24px #161616,
+    6px 27px #161616, 9px 27px var(--j-dark), 12px 27px var(--j-main), 15px 27px var(--j-main), 18px 27px var(--j-main), 21px 27px var(--j-main), 24px 27px var(--j-main), 27px 27px var(--j-main), 30px 27px var(--j-main), 33px 27px var(--j-dark), 36px 27px #161616,
+    9px 30px #161616, 12px 30px var(--j-dark), 15px 30px var(--j-main), 18px 30px var(--j-main), 21px 30px var(--j-main), 24px 30px var(--j-main), 27px 30px var(--j-main), 30px 30px var(--j-dark), 33px 30px #161616,
+    12px 33px #161616, 15px 33px #161616, 18px 33px #161616, 21px 33px #161616, 24px 33px #161616, 27px 33px #161616, 30px 33px #161616;
+}
+
+/* Bracinhos e perninhas alternando o passo */
+.px-junimo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  animation: junimo-limbs-walk 0.56s steps(2, end) infinite;
+}
+
+/* Bracinhos levantados segurando a Fruta Estrela */
+.px-junimo.is-carrying::after {
+  animation: junimo-limbs-carry 0.56s steps(2, end) infinite;
+}
+
+/* Olhos (piscando) + bochechas rosadas */
+.px-junimo i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  animation: junimo-blink 4.2s steps(1, end) infinite;
+}
+
+.walk-2 .px-junimo i { animation-delay: -1.1s; }
+.walk-3 .px-junimo i { animation-delay: -2.4s; }
+.walk-4 .px-junimo i { animation-delay: -0.6s; }
+.walk-5 .px-junimo i { animation-delay: -3.1s; }
+.walk-6 .px-junimo i { animation-delay: -1.7s; }
+.walk-7 .px-junimo i { animation-delay: -2.9s; }
+.walk-8 .px-junimo i { animation-delay: -0.9s; }
+.carry-1 .px-junimo i { animation-delay: -1.4s; }
+.carry-2 .px-junimo i { animation-delay: -2.7s; }
+.carry-3 .px-junimo i { animation-delay: -0.4s; }
+
+@keyframes junimo-limbs-walk {
+  0%, 49% {
+    box-shadow:
+      3px 21px #161616, 0px 24px #161616,
+      39px 21px #161616, 42px 24px #161616,
+      12px 36px #161616, 9px 39px #161616, 12px 39px #161616,
+      30px 36px #161616;
+  }
+  50%, 100% {
+    box-shadow:
+      3px 24px #161616, 0px 21px #161616,
+      39px 24px #161616, 42px 21px #161616,
+      12px 36px #161616,
+      30px 36px #161616, 30px 39px #161616, 33px 39px #161616;
+  }
+}
+
+@keyframes junimo-limbs-carry {
+  0%, 49% {
+    box-shadow:
+      3px 21px #161616, 3px 18px #161616, 3px 15px #161616, 3px 12px #161616,
+      39px 21px #161616, 39px 18px #161616, 39px 15px #161616, 39px 12px #161616,
+      12px 36px #161616, 9px 39px #161616, 12px 39px #161616,
+      30px 36px #161616;
+  }
+  50%, 100% {
+    box-shadow:
+      3px 21px #161616, 3px 18px #161616, 3px 15px #161616, 3px 12px #161616,
+      39px 21px #161616, 39px 18px #161616, 39px 15px #161616, 39px 12px #161616,
+      12px 36px #161616,
+      30px 36px #161616, 30px 39px #161616, 33px 39px #161616;
+  }
+}
+
+@keyframes junimo-blink {
+  0%, 91%, 100% {
+    box-shadow:
+      15px 24px #161616, 27px 24px #161616,
+      12px 27px #f08296, 15px 27px #f08296, 27px 27px #f08296, 30px 27px #f08296;
+  }
+  92%, 97% {
+    box-shadow:
+      12px 27px #f08296, 15px 27px #f08296, 27px 27px #f08296, 30px 27px #f08296;
+  }
+}
+
+@keyframes junimo-step-hop {
+  0%, 49% { transform: translateY(0); }
+  50%, 100% { transform: translateY(-3px); }
+}
+
+@keyframes carried-bob {
+  0%, 49% { transform: scale(0.86) translateY(0); }
+  50%, 100% { transform: scale(0.86) translateY(-3px); }
+}
+
+@keyframes starfruit-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-9px) rotate(4deg); }
+}
+
+@keyframes junimo-patrol {
+  0% { transform: translateX(-70px); }
+  100% { transform: translateX(calc(100vw + 70px)); }
+}
+
+@keyframes junimo-patrol-reverse {
+  0% { transform: translateX(calc(100vw + 70px)); }
+  100% { transform: translateX(-70px); }
 }
 
 /* Cabeçalho */
@@ -134,14 +372,12 @@ input {
 .site-header h1 {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(32px, 5.2vw, 62px);
+  font-size: clamp(34px, 5.2vw, 62px);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
   color: #fff7e4;
-  overflow-wrap: normal;
-  word-break: normal;
-  hyphens: none;
+  overflow-wrap: anywhere;
 }
 
 .site-header h1 span {
@@ -211,7 +447,7 @@ input {
   line-height: 1;
 }
 
-/* Junimo minimalista em CSS puro */
+/* Junimo minimalista do cabeçalho */
 .junimo-stage {
   position: relative;
   flex: 0 0 220px;
@@ -615,8 +851,7 @@ input {
   font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.025em;
-  overflow-wrap: normal;
-  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 .room-progress-label {
@@ -686,8 +921,7 @@ input {
   font-family: var(--display);
   font-size: 19px;
   font-weight: 700;
-  overflow-wrap: normal;
-  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 .group-meta {
@@ -766,8 +1000,7 @@ input {
   font-size: 17px;
   font-weight: 700;
   line-height: 1.35;
-  overflow-wrap: normal;
-  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 .item-detail {
@@ -776,8 +1009,7 @@ input {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.55;
-  overflow-wrap: normal;
-  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Etiquetas por estação */
@@ -901,6 +1133,10 @@ input {
     animation: none !important;
     transition: none !important;
   }
+
+  .bg-junimo-layer {
+    display: none;
+  }
 }
 
 /* Modo escuro */
@@ -949,27 +1185,31 @@ body[data-theme="dark"] {
 
 /* Responsividade — Tablets e celulares médios */
 @media (max-width: 760px) {
+  .bg-junimo-layer {
+    opacity: 0.32;
+  }
+
   .header-inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
   }
 
   .junimo-stage {
     flex: none;
-    width: 112px;
-    height: 110px;
+    width: 118px;
+    height: 112px;
     align-self: center;
   }
 
   .orbit-one {
-    width: 92px;
-    height: 92px;
+    width: 96px;
+    height: 96px;
   }
 
   .junimo {
-    transform: scale(0.7);
+    transform: scale(0.72);
   }
 
   .progress-card::after {
@@ -999,6 +1239,10 @@ body[data-theme="dark"] {
     font-size: 15px;
   }
 
+  .bg-junimo-layer {
+    opacity: 0.28;
+  }
+
   .container {
     width: calc(100% - 20px);
     margin-top: 18px;
@@ -1009,14 +1253,14 @@ body[data-theme="dark"] {
   }
 
   .header-inner {
-    grid-template-columns: minmax(0, 1fr) 92px;
-    gap: 8px;
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr) 76px;
   }
 
   .site-header h1 {
-    font-size: clamp(27px, 7.2vw, 36px);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
+    font-size: clamp(20px, 6.4vw, 34px);
+    line-height: 1.04;
+    white-space: nowrap;
   }
 
   .subtitle {
@@ -1042,17 +1286,40 @@ body[data-theme="dark"] {
   }
 
   .junimo-stage {
-    width: 92px;
-    height: 94px;
+    display: grid;
+    width: 76px;
+    height: 82px;
   }
 
   .orbit-one {
-    width: 78px;
-    height: 78px;
+    width: 68px;
+    height: 68px;
   }
 
   .junimo {
-    transform: scale(0.58);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -56px;
+    margin-top: -54px;
+    animation: none;
+    transform: scale(0.48);
+    transform-origin: center;
+  }
+
+  .spark-one {
+    top: 14px;
+    right: 8px;
+  }
+
+  .spark-two {
+    bottom: 12px;
+    left: 8px;
+  }
+
+  .spark-three {
+    top: 18px;
+    left: 10px;
   }
 
   .progress-card,

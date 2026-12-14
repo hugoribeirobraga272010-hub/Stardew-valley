@@ -13,6 +13,56 @@
 </head>
 <body>
   <div class="page-noise" aria-hidden="true"></div>
+
+  <!-- Camada decorativa de fundo: Junimos de várias cores e Carambolas -->
+  <div class="bg-junimo-layer" aria-hidden="true">
+    <!-- Junimos caminhando e piscando -->
+    <div class="pixel-actor actor-walk walk-1" style="--j-main:#52b848;--j-dark:#2e8431;--j-light:#95df67;--dur:32s;--delay:-4s;--top:16%;">
+      <span class="px-junimo"><i></i></span>
+    </div>
+    <div class="pixel-actor actor-walk actor-reverse walk-2" style="--j-main:#9b59d0;--j-dark:#6b359c;--j-light:#c893f2;--dur:38s;--delay:-15s;--top:31%;">
+      <span class="px-junimo"><i></i></span>
+    </div>
+    <div class="pixel-actor actor-walk walk-3" style="--j-main:#d9df36;--j-dark:#9ea61c;--j-light:#f2f67e;--dur:35s;--delay:-22s;--top:48%;">
+      <span class="px-junimo"><i></i></span>
+    </div>
+    <div class="pixel-actor actor-walk actor-reverse walk-4" style="--j-main:#485be0;--j-dark:#2c39a6;--j-light:#8796f7;--dur:41s;--delay:-9s;--top:63%;">
+      <span class="px-junimo"><i></i></span>
+    </div>
+    <div class="pixel-actor actor-walk walk-5" style="--j-main:#e67e3c;--j-dark:#ad521d;--j-light:#f7b17e;--dur:34s;--delay:-27s;--top:78%;">
+      <span class="px-junimo"><i></i></span>
+    </div>
+    <div class="pixel-actor actor-walk actor-reverse walk-6" style="--j-main:#3cd6a8;--j-dark:#1f9975;--j-light:#8cf2d3;--dur:37s;--delay:-18s;--top:23%;">
+      <span class="px-junimo"><i></i></span>
+    </div>
+    <div class="pixel-actor actor-walk walk-7" style="--j-main:#d94862;--j-dark:#9e283e;--j-light:#f2889b;--dur:40s;--delay:-11s;--top:55%;">
+      <span class="px-junimo"><i></i></span>
+    </div>
+    <div class="pixel-actor actor-walk actor-reverse walk-8" style="--j-main:#eb83be;--j-dark:#b34d88;--j-light:#f7bae0;--dur:36s;--delay:-29s;--top:88%;">
+      <span class="px-junimo"><i></i></span>
+    </div>
+
+    <!-- Junimos carregando a Fruta Estrela (Carambola) -->
+    <div class="pixel-actor actor-carry carry-1" style="--j-main:#3ec449;--j-dark:#21872a;--j-light:#86eb8c;--dur:44s;--delay:-6s;--top:39%;">
+      <span class="px-starfruit px-carried"></span>
+      <span class="px-junimo is-carrying"><i></i></span>
+    </div>
+    <div class="pixel-actor actor-carry actor-reverse carry-2" style="--j-main:#9b59d0;--j-dark:#6b359c;--j-light:#c893f2;--dur:48s;--delay:-25s;--top:71%;">
+      <span class="px-starfruit px-carried"></span>
+      <span class="px-junimo is-carrying"><i></i></span>
+    </div>
+    <div class="pixel-actor actor-carry carry-3" style="--j-main:#e67e3c;--j-dark:#ad521d;--j-light:#f7b17e;--dur:46s;--delay:-33s;--top:84%;">
+      <span class="px-starfruit px-carried"></span>
+      <span class="px-junimo is-carrying"><i></i></span>
+    </div>
+
+    <!-- Frutas Estrela soltas flutuando -->
+    <div class="pixel-float" style="top:19%;left:6%;--f-delay:0s;"><span class="px-starfruit"></span></div>
+    <div class="pixel-float" style="top:42%;right:5%;--f-delay:-1.8s;"><span class="px-starfruit"></span></div>
+    <div class="pixel-float" style="top:67%;left:4%;--f-delay:-3.1s;"><span class="px-starfruit"></span></div>
+    <div class="pixel-float" style="top:86%;right:7%;--f-delay:-0.9s;"><span class="px-starfruit"></span></div>
+  </div>
+
   <header class="site-header">
     <div class="header-grid" aria-hidden="true"></div>
     <div class="header-inner">

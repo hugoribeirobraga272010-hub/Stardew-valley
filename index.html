@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2f5732">
+  <meta name="description" content="Checklist interativo dos conjuntos do Centro Comunitário de Stardew Valley.">
+  <title>Centro Comunitário — Stardew Valley</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-grid" aria-hidden="true"></div>
+    <div class="header-inner">
+      <div class="header-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> GUIA DE RESTAURAÇÃO <span class="eyebrow-line"></span></p>
+        <h1>Centro <span>Comunitário</span></h1>  
+        <div class="header-meta">
+          <span class="meta-dot"></span>
+          <span>STARDEW VALLEY</span>
+          <span class="meta-divider">/</span>
+          <span>SEU DIÁRIO DE PROGRESSO</span>
+        </div>
+        <div class="header-actions">
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+            <span class="theme-icon" aria-hidden="true"></span>
+            <span class="theme-label">Modo escuro</span>
+          </button>
+        </div>
+      </div>
+      <div class="junimo-stage" aria-hidden="true">
+        <span class="orbit orbit-one"></span>
+        <span class="orbit orbit-two"></span>
+        <span class="spark spark-one"></span>
+        <span class="spark spark-two"></span>
+        <span class="spark spark-three"></span>
+        <div class="junimo">
+          <span class="junimo-leaf"></span>
+          <span class="junimo-body"></span>
+          <span class="junimo-face"><i></i><i></i></span>
+          <span class="junimo-cheek"></span>
+        </div>
+        <span class="ground-line"></span>
+      </div>
+    </div>
+    <div class="header-bottom-rule"><span></span></div>
+  </header>
+
+  <main class="container">
+    <section class="progress-card" aria-labelledby="progress-title">
+      <div class="progress-topline">
+        <div>
+          <p class="eyebrow section-kicker">VISÃO GERAL <span class="kicker-index">01</span></p>
+          <h2 id="progress-title">Seu progresso esta em :</h2>
+        </div>
+        <span class="progress-mark" aria-hidden="true">CC<span> / 06</span></span>
+      </div>
+      <div class="progress-heading">
+        <strong>Progresso dos conjuntos</strong>
+        <strong id="overall-count" class="count">0/6 salas</strong>
+      </div>
+      <div class="progress-track"><div id="overall-bar" class="progress-fill overall-fill"></div></div>
+      <div class="progress-bottom">
+        <span class="muted" id="overall-detail">0 conjuntos concluídos · 0 itens marcados</span>
+        <strong class="overall-percent" id="overall-percent">0%</strong>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Filtros do checklist">
+      <div class="toolbar-heading">
+        <span class="toolbar-index">02</span>
+        <div>
+          <span class="toolbar-title">Explorar conjuntos</span>
+          <span class="toolbar-caption">Organize sua busca por estação.</span>
+        </div>
+      </div>
+      <div class="toolbar-controls">
+        <div class="filter-control">
+          <label for="season-filter">ESTAÇÃO</label>
+          <select id="season-filter">
+            <option value="all">Todas as estações</option>
+            <option value="spring">Primavera</option>
+            <option value="summer">Verão</option>
+            <option value="fall">Outono</option>
+            <option value="winter">Inverno</option>
+          </select>
+        </div>
+        <button id="unselected-filter" class="unselected-filter" type="button" aria-pressed="false">Mostrar só não selecionados</button>
+        <button id="reset-button" class="reset-button" type="button">Reiniciar progresso <span aria-hidden="true">↺</span></button>
+      </div>
+    </section>
+    <p id="filter-description" class="filter-description">Exibindo todos os itens dos conjuntos padrão.</p>
+
+    <div id="rooms" class="rooms-list" aria-live="polite"></div>
+
+    <footer class="site-footer">
+      <span class="footer-brand">VALE DO ORVALHO <span>—</span> CENTRO COMUNITÁRIO</span>
+      <span>Seu progresso fica salvo neste navegador.</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
